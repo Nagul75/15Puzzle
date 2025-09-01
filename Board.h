@@ -119,10 +119,12 @@ namespace bd
     public:
         Board() = default;
 
-        const auto& getBoard() const {return m_tiles;}
+        auto& getBoard() {return m_tiles;}
+        [[nodiscard]] const auto& getBoard() const { return m_tiles; }
 
         static bool isValidIndex(const dr::Point& point);
-        dr::Point findEmptyTile() const;
+        dr::Point findEmptyTile();
+        void swapPos(const dr::Point& p1, const dr::Point& p2);
 
         friend std::ostream& operator<<(std::ostream& out, const Board& board)
         {

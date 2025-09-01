@@ -29,9 +29,9 @@ bool bd::Board::isValidIndex(const dr::Point& point)
     return point.x < Settings::boardSize && point.y < Settings::boardSize;
 }
 
-dr::Point bd::Board::findEmptyTile() const
+dr::Point bd::Board::findEmptyTile()
 {
-    const auto& board {getBoard()};
+    const auto board{getBoard()};
     for (int x{}; x < Settings::boardSize; x++)
     {
         for (int y{}; y < Settings::boardSize; y++)
@@ -41,6 +41,14 @@ dr::Point bd::Board::findEmptyTile() const
         }
     }
     return {-1, -1};
+}
+
+void bd::Board::swapPos(const dr::Point& p1, const dr::Point& p2)
+{
+    const auto board {getBoard()};
+    const Tile tempTile{board[p1.x][p1.y]};
+    board[p1.x][p1.y] = board[p2.x][p2.y];
+    board[p2.x][p2.y] = tempTile;
 }
 
 

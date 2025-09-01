@@ -7,11 +7,6 @@ int main()
     const bd::Board board{};
     std::cout << board;
 
-    for (int i{}; i < 4; i++)
-    {
-        std::cout << dr::Direction::getRandomDirection();
-    }
-
     while (true)
     {
         const char choice{UserInput::getChoice()};
