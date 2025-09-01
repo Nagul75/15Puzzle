@@ -35,6 +35,7 @@ namespace dr
         explicit Direction(Type direction);
         static Direction getRandomDirection();
 
+        [[nodiscard]] Type getDirection() const {return m_direction;}
         friend std::ostream& operator<<(std::ostream& out, const Direction& direction)
         {
             switch (direction.m_direction)
@@ -80,7 +81,7 @@ namespace dr
             return !(point1 == point2);
         }
 
-        Point getAdjacentPoint(const Direction::Type direction);
+        Point getAdjacentPoint(Direction::Type direction);
     };
 }
 
@@ -125,6 +126,8 @@ namespace bd
         static bool isValidIndex(const dr::Point& point);
         dr::Point findEmptyTile();
         void swapPos(const dr::Point& p1, const dr::Point& p2);
+        bool moveTile(dr::Direction dir);
+        void randomize();
 
         friend std::ostream& operator<<(std::ostream& out, const Board& board)
         {
