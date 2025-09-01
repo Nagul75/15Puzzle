@@ -7,66 +7,11 @@
 
 #include <iostream>
 #include <array>
+#include <vector>
 
-namespace bd
+namespace Settings
 {
-    constexpr int g_consolelines{26};
-
-    class Tile
-    {
-    public:
-        Tile()=default;
-        explicit Tile(const int num)
-            :m_num(num)
-        {
-        }
-
-        [[nodiscard]] bool isEmpty() const {return m_num == 0;}
-
-        [[nodiscard]] int getNum() const {return m_num;}
-
-    private:
-        int m_num{};
-    };
-
-    inline std::ostream& operator<<(std::ostream& out, const bd::Tile& tile)
-    {
-        if (tile.getNum() > 9) out << " " << tile.getNum() << " ";
-        else if (tile.getNum() > 0) out << "  " << tile.getNum() << " ";
-        else if (tile.getNum() == 0) out << "    ";
-        return out;
-    }
-
-    class Board
-    {
-    public:
-        Board() = default;
-
-        friend std::ostream& operator<<(std::ostream& out, const Board& board)
-        {
-            for (int i{}; i < g_consolelines; ++i)
-            {
-                std::cout << '\n';
-            }
-            for (const auto m_tile : board.m_tiles)
-            {
-                for (int x = 0; x < s_size; ++x)
-                    out << m_tile[x];
-                out << '\n';
-            }
-            return out;
-        }
-
-    private:
-        static constexpr int s_size{4};
-        Tile m_tiles[s_size][s_size]
-        {
-            Tile{1}, Tile{2}, Tile{3}, Tile{4},
-            Tile{5}, Tile{6}, Tile{7}, Tile{8},
-            Tile{9}, Tile{10}, Tile{11}, Tile{12},
-            Tile{13}, Tile{14}, Tile{15}, Tile{}
-        };
-    };
+    constexpr int boardSize{4};
 }
 
 namespace dr
@@ -136,6 +81,73 @@ namespace dr
         }
 
         Point getAdjacentPoint(const Direction::Type direction);
+    };
+}
+
+
+namespace bd
+{
+    constexpr int g_consolelines{26};
+
+    class Tile
+    {
+    public:
+        Tile()=default;
+        explicit Tile(const int num)
+            :m_num(num)
+        {
+        }
+
+        [[nodiscard]] bool isEmpty() const {return m_num == 0;}
+
+        [[nodiscard]] int getNum() const {return m_num;}
+
+    private:
+        int m_num{};
+    };
+
+    inline std::ostream& operator<<(std::ostream& out, const bd::Tile& tile)
+    {
+        if (tile.getNum() > 9) out << " " << tile.getNum() << " ";
+        else if (tile.getNum() > 0) out << "  " << tile.getNum() << " ";
+        else if (tile.getNum() == 0) out << "    ";
+        return out;
+    }
+
+    class Board
+    {
+    public:
+        Board() = default;
+
+        const auto& getBoard() const {return m_tiles;}
+
+        static bool isValidIndex(const dr::Point& point);
+        dr::Point findEmptyTile() const;
+
+        friend std::ostream& operator<<(std::ostream& out, const Board& board)
+        {
+            for (int i{}; i < g_consolelines; ++i)
+            {
+                std::cout << '\n';
+            }
+            for (const auto m_tile : board.m_tiles)
+            {
+                for (int x = 0; x < s_size; ++x)
+                    out << m_tile[x];
+                out << '\n';
+            }
+            return out;
+        }
+
+    private:
+        static constexpr int s_size{Settings::boardSize};
+        Tile m_tiles[s_size][s_size]
+        {
+            Tile{1}, Tile{2}, Tile{3}, Tile{4},
+            Tile{5}, Tile{6}, Tile{7}, Tile{8},
+            Tile{9}, Tile{10}, Tile{11}, Tile{12},
+            Tile{13}, Tile{14}, Tile{15}, Tile{}
+        };
     };
 }
 

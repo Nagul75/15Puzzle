@@ -24,6 +24,26 @@ dr::Point dr::Point::getAdjacentPoint(const Direction::Type direction)
     else return {-1, -1};
 }
 
+bool bd::Board::isValidIndex(const dr::Point& point)
+{
+    return point.x < Settings::boardSize && point.y < Settings::boardSize;
+}
+
+dr::Point bd::Board::findEmptyTile() const
+{
+    const auto& board {getBoard()};
+    for (int x{}; x < Settings::boardSize; x++)
+    {
+        for (int y{}; y < Settings::boardSize; y++)
+        {
+            if (board[x][y].isEmpty())
+                return {x, y};
+        }
+    }
+    return {-1, -1};
+}
+
+
 
 
 
