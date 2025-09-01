@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 1.6)
 project(15Puzzle)
 
 set(CMAKE_CXX_STANDARD 20)
