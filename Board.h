@@ -7,7 +7,6 @@
 
 #include <iostream>
 #include <array>
-#include <vector>
 
 namespace Settings
 {
@@ -81,7 +80,7 @@ namespace dr
             return !(point1 == point2);
         }
 
-        Point getAdjacentPoint(Direction::Type direction);
+        Point getAdjacentPoint(Direction::Type direction) const;
     };
 }
 

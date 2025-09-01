@@ -11,7 +11,7 @@ char UserInput::getChoice()
     char choice{};
     while (true)
     {
-        std::cout << "Valid Command: ";
+        std::cout << "Valid Command (w, a, s, d, q): ";
         std::cin >> choice;
         if (!std::cin)
         {

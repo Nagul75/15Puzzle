@@ -22,27 +22,32 @@ int main()
     const bd::Board solved{};
 
     std::cout << board;
+
     while (!board.hasWon(solved))
     {
         if (redraw)
         {
             std::cout << board;
         }
+
         const char choice{UserInput::getChoice()};
         if (choice == 'q')
         {
             break;
         }
+
         dr::Direction direction{UserInput::convertCharToDirection(choice)} ;
         std::cout << "You entered: " << direction;
         if (board.moveTile(direction)) redraw = true;
         else redraw = false;
     }
+
     if (board.hasWon(solved))
     {
         std::cout << board;
         std::cout << " \n You won!";
     }
+
     std::cout << "\n\n Bye! \n\n";
     return 0;
 }

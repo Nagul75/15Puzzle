@@ -15,7 +15,7 @@ dr::Direction::Direction(const Type direction)
 {
 }
 
-dr::Point dr::Point::getAdjacentPoint(const Direction::Type direction)
+dr::Point dr::Point::getAdjacentPoint(const Direction::Type direction) const
 {
     if (direction == Direction::up) return Point{x - 1, y};
     if (direction == Direction::left) return Point{x, y - 1};
