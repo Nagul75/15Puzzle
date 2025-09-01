@@ -128,6 +128,7 @@ namespace bd
         void swapPos(const dr::Point& p1, const dr::Point& p2);
         bool moveTile(dr::Direction dir);
         void randomize();
+        bool hasWon(const Board& solved) const;
 
         friend std::ostream& operator<<(std::ostream& out, const Board& board)
         {
@@ -142,6 +143,23 @@ namespace bd
                 out << '\n';
             }
             return out;
+        }
+
+        friend bool operator==(const bd::Board& bd1, const bd::Board& bd2)
+        {
+            for (int x{}; x < Settings::boardSize; x++)
+            {
+                for (int y{}; y < Settings::boardSize; y++)
+                {
+                    if (bd1.m_tiles[x][y].getNum() != bd2.m_tiles[x][y].getNum()) return false;
+                }
+            }
+            return true;
+        }
+
+        friend bool operator!=(const bd::Board& bd1, const bd::Board& bd2)
+        {
+            return !(bd1 == bd2);
         }
 
     private:

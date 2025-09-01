@@ -77,6 +77,12 @@ void bd::Board::randomize()
     }
 }
 
+bool bd::Board::hasWon(const bd::Board& solved) const
+{
+    return *this == solved;
+}
+
+
 
 
 
